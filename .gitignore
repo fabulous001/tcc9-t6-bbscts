@@ -1,0 +1,27 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+.next/
+dist/
+coverage/
+
+# Foundry generated files and deployment records
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.save
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
