@@ -1,0 +1,6 @@
+export const CONTRACT_ADDRESS =
+  "0x5bC73B29410a8Fb73E7cB00f5c149319ECAA8934";
+
+export const SEPOLIA_CHAIN_ID = 11155111;
+
+export const SEPOLIA_NETWORK_NAME = "Ethereum Sepolia";
