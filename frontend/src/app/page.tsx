@@ -1,4 +1,7 @@
+
+import Link from "next/link";
 import WalletConnect from "@/components/WalletConnect";
+
 const stats = [
   {
     label: "Registered Products",
@@ -89,11 +92,11 @@ const shipments = [
 ];
 
 const navigation = [
-  { label: "Overview", icon: "▦", href: "#overview" },
-  { label: "Products", icon: "▣", href: "#products" },
-  { label: "Batch Tracking", icon: "◈", href: "#batches" },
-  { label: "Shipments", icon: "⇢", href: "#shipments" },
-  { label: "Verification", icon: "✓", href: "#verification" },
+  { label: "Overview", icon: "▦", href: "/" },
+  { label: "Products", icon: "▣", href: "/products" },
+  { label: "Batch Tracking", icon: "◈", href: "/batches" },
+  { label: "Shipments", icon: "⇢", href: "/shipments" },
+  { label: "Verification", icon: "✓", href: "/verify" },
 ];
 
 export default function Home() {
@@ -106,8 +109,10 @@ export default function Home() {
             T
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-wide">TrackingChain</h1>
-            <p className="text-xs text-slate-400">Supply Chain Intelligence</p>
+            <h1 className="text-xl font-bold tracking-wide">TraceChain</h1>
+            <p className="text-xs text-slate-400">
+              Supply Chain Intelligence
+            </p>
           </div>
         </div>
 
@@ -117,19 +122,19 @@ export default function Home() {
           </p>
 
           <nav className="space-y-2">
-            {navigation.map((item, index) => (
-              <a
+            {navigation.map((item) => (
+              <Link
                 key={item.label}
                 href={item.href}
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${
-                  index === 0
+                  item.href === "/"
                     ? "bg-teal-600 font-semibold text-white"
                     : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <span className="text-lg">{item.icon}</span>
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -150,11 +155,13 @@ export default function Home() {
       </aside>
 
       {/* Main Dashboard */}
-      <main id="overview" className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1">
         {/* Top Navigation */}
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-5 md:px-8">
           <div>
-            <p className="text-sm text-slate-500">Supply Chain Management</p>
+            <p className="text-sm text-slate-500">
+              Supply Chain Management
+            </p>
             <h2 className="text-xl font-bold text-slate-900">
               Dashboard Overview
             </h2>
@@ -171,7 +178,6 @@ export default function Home() {
         </header>
 
         <div className="space-y-8 p-5 md:p-8">
-
           {/* Welcome Section */}
           <section className="flex flex-wrap items-center justify-between gap-5">
             <div>
@@ -186,15 +192,15 @@ export default function Home() {
               </p>
             </div>
 
-            <a
-              href="#shipments"
+            <Link
+              href="/shipments"
               className="rounded-lg bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800"
             >
               View Shipments →
-            </a>
+            </Link>
           </section>
 
-                    {/* MetaMask Wallet Connection */}
+          {/* MetaMask Wallet Connection */}
           <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-5">
               <h4 className="font-bold text-slate-900">
@@ -202,7 +208,8 @@ export default function Home() {
               </h4>
               <p className="mt-1 text-sm text-slate-500">
                 Connect your personal MetaMask wallet to interact with
-                Block-Based Supply Chain Tracking System on the Ethereum Sepolia network.
+                the Blockchain-Based Supply Chain Tracking System on
+                the Ethereum Sepolia network.
               </p>
             </div>
 
@@ -254,12 +261,12 @@ export default function Home() {
                     Latest activity across your supply chain
                   </p>
                 </div>
-                <a
-                  href="#shipments"
+                <Link
+                  href="/shipments"
                   className="text-sm font-semibold text-teal-700 hover:text-teal-900"
                 >
                   View records →
-                </a>
+                </Link>
               </div>
 
               <div className="mt-6 space-y-5">
@@ -294,10 +301,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div
-              id="verification"
-              className="rounded-xl bg-[#101c2c] p-6 text-white shadow-sm"
-            >
+            {/* Blockchain Network */}
+            <div className="rounded-xl bg-[#101c2c] p-6 text-white shadow-sm">
               <div className="flex items-center justify-between">
                 <h4 className="font-bold">Blockchain Network</h4>
                 <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
@@ -338,10 +343,7 @@ export default function Home() {
           </section>
 
           {/* Shipments Table */}
-          <section
-            id="shipments"
-            className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
-          >
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 p-6">
               <div>
                 <h4 className="font-bold text-slate-900">
@@ -351,12 +353,12 @@ export default function Home() {
                   Sample shipment tracking records
                 </p>
               </div>
-              <a
-                href="#overview"
+              <Link
+                href="/shipments"
                 className="text-sm font-semibold text-teal-700 hover:text-teal-900"
               >
-                Back to overview ↑
-              </a>
+                View all shipments →
+              </Link>
             </div>
 
             <div className="overflow-x-auto">
@@ -401,8 +403,12 @@ export default function Home() {
 
           {/* Footer */}
           <footer className="flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500">
-            <p>© 2026 Block-Chain Based Supply Chain. All rights reserved.</p>
-            <p>Powered by Techcrush cohort 9 web3 Bootcamp | Group 6 </p>
+            <p>
+              © 2026 TraceChain. All rights reserved.
+            </p>
+            <p>
+              Powered by Techcrush Cohort 9 Web3 Bootcamp | Group 6
+            </p>
           </footer>
         </div>
       </main>
